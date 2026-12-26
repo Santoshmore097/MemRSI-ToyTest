@@ -1,0 +1,211 @@
+{
+ "seed": 5,
+ "store_all": {
+  "overall": 78.33827893175074,
+  "visual": 0.0,
+  "current": 97.36842105263158,
+  "history": 68.85245901639344,
+  "rejected_ops": 0,
+  "bank_tokens": 283.7916666666667
+ },
+ "heuristic": {
+  "overall": 79.97032640949556,
+  "visual": 0.0,
+  "current": 100.0,
+  "history": 68.0327868852459,
+  "rejected_ops": 0,
+  "bank_tokens": 486.9166666666667
+ },
+ "reference_rule": {
+  "overall": 94.21364985163204,
+  "visual": 100.0,
+  "current": 100.0,
+  "history": 68.0327868852459,
+  "rejected_ops": 0,
+  "bank_tokens": 482.0
+ },
+ "untrained": {
+  "overall": 0.0,
+  "visual": 0.0,
+  "current": 0.0,
+  "history": 0.0,
+  "rejected_ops": 0,
+  "bank_tokens": 0.0
+ },
+ "heuristic_no_source_links": {
+  "overall": 79.97032640949556,
+  "visual": 0.0,
+  "current": 100.0,
+  "history": 68.0327868852459,
+  "rejected_ops": 0,
+  "bank_tokens": 486.9166666666667
+ },
+ "sft": {
+  "overall": 60.089020771513354,
+  "visual": 0.0,
+  "current": 88.81578947368422,
+  "history": 0.0,
+  "rejected_ops": 0,
+  "bank_tokens": 244.83333333333334
+ },
+ "sc_grpo_E0": {
+  "overall": 85.7566765578635,
+  "visual": 0.0,
+  "current": 100.0,
+  "history": 100.0,
+  "rejected_ops": 0,
+  "bank_tokens": 334.1666666666667
+ },
+ "sc_grpo_updates": 50,
+ "standard_grpo": {
+  "overall": 100.0,
+  "visual": 100.0,
+  "current": 100.0,
+  "history": 100.0,
+  "rejected_ops": 0,
+  "bank_tokens": 378.75
+ },
+ "memrsi": {
+  "overall": 100.0,
+  "visual": 100.0,
+  "current": 100.0,
+  "history": 100.0,
+  "rejected_ops": 0,
+  "bank_tokens": 285.5
+ },
+ "chain": [
+  {
+   "name": "E0",
+   "val": 85.54572271386431,
+   "test": 85.7566765578635
+  },
+  {
+   "name": "E1",
+   "val": 100.0,
+   "test": 100.0
+  }
+ ],
+ "attempts": [
+  {
+   "k": 0,
+   "title": "Per-operation credit measured on the final bank",
+   "component": "sig",
+   "patch": {
+    "sig.credit_granularity": "operation",
+    "sig.credit_scope": "final"
+   },
+   "decision": "retained",
+   "v_parent": 85.54572271386431,
+   "v_child": 100.0
+  },
+  {
+   "k": 1,
+   "title": "Restrict variance control to supported operations",
+   "component": "opt",
+   "patch": {
+    "opt.variance_control": "supported"
+   },
+   "decision": "not_retained",
+   "v_parent": 100.0,
+   "v_child": 100.0
+  },
+  {
+   "k": 2,
+   "title": "Group credit at state-changing operations",
+   "component": "opt",
+   "patch": {
+    "opt.segmentation": "state_change"
+   },
+   "decision": "not_retained",
+   "v_parent": 100.0,
+   "v_child": 100.0
+  },
+  {
+   "k": 3,
+   "title": "Fall back to session advantage for unsupported spans",
+   "component": "opt",
+   "patch": {
+    "opt.unsupported_credit": "session"
+   },
+   "decision": "not_retained",
+   "v_parent": 100.0,
+   "v_child": 85.54572271386431
+  },
+  {
+   "k": 4,
+   "title": "Larger reward-time retrieval (Memory Read)",
+   "component": "mem",
+   "patch": {
+    "mem.retrieval_k": 8
+   },
+   "decision": "not_retained",
+   "v_parent": 100.0,
+   "v_child": 85.54572271386431
+  },
+  {
+   "k": 5,
+   "title": "Amplify credit signal",
+   "component": "opt",
+   "patch": {
+    "opt.credit_mix": 2.0
+   },
+   "decision": "not_retained",
+   "v_parent": 100.0,
+   "v_child": 85.54572271386431
+  },
+  {
+   "k": 6,
+   "title": "Link records to preceding turn (Memory Build)",
+   "component": "mem",
+   "patch": {
+    "mem.extra_source_links": true
+   },
+   "decision": "not_retained",
+   "v_parent": 100.0,
+   "v_child": 100.0
+  }
+ ],
+ "final_harness": {
+  "mem": {
+   "retrieval_k": 3,
+   "extra_source_links": false
+  },
+  "sig": {
+   "credit_granularity": "operation",
+   "credit_scope": "final",
+   "fmt_penalty": 0.2,
+   "lambda_img": 0.0
+  },
+  "opt": {
+   "segmentation": "unit",
+   "variance_control": "all",
+   "unsupported_credit": "zero",
+   "credit_mix": 1.0,
+   "credit_scale": 0.05,
+   "lr": 0.05,
+   "kl_beta": 0.02,
+   "clip_eps": 0.2,
+   "group_size": 6,
+   "batch_sessions": 6,
+   "mu": 2
+  }
+ },
+ "matched_continuation": {
+  "overall": 85.7566765578635,
+  "visual": 0.0,
+  "current": 100.0,
+  "history": 100.0,
+  "rejected_ops": 0,
+  "bank_tokens": 317.6666666666667
+ },
+ "fixed_best_harness_from_sft": {
+  "overall": 85.7566765578635,
+  "visual": 0.0,
+  "current": 100.0,
+  "history": 100.0,
+  "rejected_ops": 0,
+  "bank_tokens": 310.5833333333333
+ },
+ "bank_tokens_memrsi": 285.5,
+ "policy_table": "fact       record=NOOP  state=SET  history=ADD  old=KEEP\ntransition record=COMPRESSED  state=NONE  history=NONE  old=KEEP\ncorrection record=COMPRESSED  state=SET  history=NONE  old=UPDATE\nchatter    record=NOOP  state=NONE  history=NONE  old=KEEP\nvisual     record=VISUAL_NAMED  state=NONE  history=NONE  old=KEEP\nrecall     record=NOOP  state=NONE  history=NONE  old=KEEP"
+}
